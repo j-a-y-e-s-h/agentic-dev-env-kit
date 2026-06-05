@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Dev Env Kit Dashboard</title>
+  <script
+    src="https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js"
+    integrity="sha384-yQ4mmBBT+vhTAwjFH0toJXNYJ6O4usWnt6EPIdWwrRvx2V/n5lXuDZQwQFeSFydF"
+    crossorigin="anonymous"
+  ></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --bg2: #111a33;
+      --card: rgba(16, 24, 48, 0.82);
+      --card-border: rgba(134, 148, 255, 0.18);
+      --text: #ecf2ff;
+      --muted: #a7b2d6;
+      --accent: #82e7ff;
+      --accent-2: #9d8cff;
+      --ok: #58d68d;
+      --warn: #f7c948;
+      --bad: #ff7a7a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI Variable", "Aptos", "Trebuchet MS", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(130, 231, 255, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(157, 140, 255, 0.18), transparent 25%),
+        linear-gradient(180deg, #07101d 0%, #0b1020 40%, #090d18 100%);
+    }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.02;
+      max-width: 12ch;
+    }
+
+    .lead {
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .stat {
+      display: grid;
+      gap: 10px;
+    }
+
+    .value {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .mermaid {
+      background: #07101d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .button {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(130, 231, 255, 0.16), rgba(157, 140, 255, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+      .span-4, .span-6, .span-8 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow">AI-assisted coding environment</div>
+      <h1>Tooling, workflow, and validation in one place.</h1>
+      <p class="lead">
+        This dashboard summarizes the current setup, the repo rules, and the validation pipeline for general software projects.
+        It keeps the search-first workflow visible and makes the current machine state easy to audit.
+      </p>
+      <div class="toolbar">
+        <span class="pill"><span class="dot ok"></span> Serena first</span>
+        <span class="pill"><span class="dot ok"></span> Context7 configured</span>
+        <span class="pill"><span class="dot ok"></span> Windows 11 Pro 25H2 build 26200.8524</span>
+        <span class="pill"><span class="dot ok"></span> Global tools installed</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-4 stat">
+        <div class="section-title">System</div>
+        <div class="value">Windows 11 Pro</div>
+        <div class="meta">25H2 build 26200.8524, PowerShell 5.1.26100.8521, WSL2 with Ubuntu 24.04.4 LTS.</div>
+      </article>
+
+      <article class="card span-4 stat">
+        <div class="section-title">Core tooling</div>
+        <div class="value">Ready</div>
+        <div class="meta">Node 25.9.0, npm 11.12.1, Python 3.14.4, uv 0.11.16, git 2.54.0.</div>
+      </article>
+
+      <article class="card span-4 stat">
+        <div class="section-title">AI tools</div>
+        <div class="value">Configured</div>
+        <div class="meta">Serena, Codex CLI, Claude Code, and Context7 are available.</div>
+      </article>
+
+      <article class="card span-8">
+        <div class="section-title">Workflow Image</div>
+        <img src="assets/ai-coding-environment-flow.png" alt="AI-powered coding environment workflow" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);" />
+      </article>
+
+      <article class="card span-4">
+        <div class="section-title">Status Indicators</div>
+        <div class="pill-row">
+          <span class="pill"><span class="dot ok"></span> ruff installed</span>
+          <span class="pill"><span class="dot ok"></span> semgrep installed</span>
+          <span class="pill"><span class="dot ok"></span> ast-grep installed</span>
+          <span class="pill"><span class="dot ok"></span> mypy installed</span>
+          <span class="pill"><span class="dot ok"></span> ctx7 setup complete</span>
+        </div>
+      </article>
+
+      <article class="card span-8">
+        <div class="section-title">Mermaid Workflow</div>
+        <div class="mermaid">
+flowchart TD
+    Task --> Understand
+    Understand --> Search[Serena / ripgrep / ast-grep]
+    Search --> Context7
+    Context7 --> Edit
+    Edit --> Quality[Ruff / pylint / mypy]
+    Quality --> Semgrep
+    Semgrep --> Verify
+    Verify --> Commit
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <div class="section-title">Development Flow</div>
+        <p class="meta">Understand, document, plan, code, check quality, scan security, test, and commit with clear validation notes.</p>
+      </article>
+
+      <article class="card span-12">
+        <div class="section-title">Tool Version Table</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Installed</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Serena</td><td>PASS</td><td>1.5.3</td><td>Available</td><td>Installed globally.</td></tr>
+            <tr><td>Codex</td><td>PASS</td><td>0.136.0-alpha.2</td><td>Available</td><td>Installed globally.</td></tr>
+            <tr><td>Context7</td><td>PASS</td><td>0.5.0</td><td>Project-configured</td><td>Antigravity setup completed.</td></tr>
+            <tr><td>ripgrep</td><td>PASS</td><td>15.1.0</td><td>Available</td><td>Good default search tool.</td></tr>
+            <tr><td>ast-grep</td><td>PASS</td><td>0.43.0</td><td>Available</td><td>Installed via npm global.</td></tr>
+            <tr><td>ruff</td><td>PASS</td><td>0.15.16</td><td>Available</td><td>Installed via uv tool.</td></tr>
+            <tr><td>pylint</td><td>PASS</td><td>4.0.5</td><td>Available</td><td>Python static analysis.</td></tr>
+            <tr><td>mypy</td><td>PASS</td><td>2.1.0</td><td>Available</td><td>Python type checking.</td></tr>
+            <tr><td>semgrep</td><td>PASS</td><td>1.165.0</td><td>Available</td><td>Installed via uv tool.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">Validation Table</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Tool presence</td><td>PASS</td></tr>
+            <tr><td>Context7 Antigravity setup</td><td>PASS</td></tr>
+            <tr><td>Ruff lint pass</td><td>PASS</td></tr>
+            <tr><td>Semgrep scan pass</td><td>PASS</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">Tool Comparison</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Antigravity</td><td>UI work, exploration, multi-file navigation.</td></tr>
+            <tr><td>Codex</td><td>Backend changes, refactoring, debugging.</td></tr>
+            <tr><td>Claude Code</td><td>Architecture, security, second opinion.</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+</body>
+</html>
