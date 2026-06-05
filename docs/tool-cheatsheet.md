@@ -43,6 +43,7 @@ Use it when you want a critical read on structure, risks, or tradeoffs.
 | ripgrep | Fast text search across the repository. |
 | ast-grep | Structural code search and pattern-based refactoring. |
 | Context7 | Current framework docs, API references, SDK examples, and CLI usage. |
+| Headroom | Compress token-heavy tool output, logs, RAG chunks, files, and shared agent context. |
 | Ruff | Python linting, formatting, and import quality. |
 | pylint | Deeper Python static analysis when configured. |
 | mypy | Python type checking when configured. |
@@ -53,7 +54,7 @@ Use it when you want a critical read on structure, risks, or tradeoffs.
 ### Antigravity
 
 ```text
-Use Serena first to map the relevant code paths, then use Context7 for any current framework or API details. Keep the plan scoped, make the code changes in the existing project style, run the relevant checks, and report changed files plus validation results.
+Use Serena first to map the relevant code paths, use Headroom for large context compression when output gets noisy, then use Context7 for current framework or API details. Keep the plan scoped, make the code changes in the existing project style, run the relevant checks, and report changed files plus validation results.
 ```
 
 ### Codex

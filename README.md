@@ -20,6 +20,7 @@ General-purpose setup, workflow, and validation kit for an AI-assisted developme
 | AI agents | Codex CLI, Claude Code | Implementation, refactoring, debugging, review, and architecture support. |
 | Search | Serena, ripgrep | Semantic code navigation first, fast text search second. |
 | Documentation | Context7 | Current docs, APIs, framework references, and examples. |
+| Context compression | Headroom | Compress tool output, logs, RAG chunks, and files before they reach the LLM. |
 | Code structure | ast-grep | Structural search, pattern matching, and refactoring support. |
 | Quality | Ruff, pylint, mypy | Linting, formatting, static analysis, and Python type checks. |
 | Security | Semgrep | Static application security scanning. |
@@ -31,9 +32,10 @@ General-purpose setup, workflow, and validation kit for an AI-assisted developme
 2. Search with Serena before opening files.
 3. Use ripgrep or ast-grep when text or structural search is more precise.
 4. Use Context7 for current framework, API, SDK, and CLI documentation.
-5. Make focused code changes.
-6. Run quality checks with `ruff`, `pylint`, `mypy` when relevant, and `semgrep`.
-7. Summarize changed files, validation, risks, and next steps.
+5. Use Headroom where token-heavy logs, search output, RAG chunks, or long files need compression.
+6. Make focused code changes.
+7. Run quality checks with `ruff`, `pylint`, `mypy` when relevant, and `semgrep`.
+8. Summarize changed files, validation, risks, and next steps.
 
 ## Quick Commands
 
@@ -46,6 +48,7 @@ General-purpose setup, workflow, and validation kit for an AI-assisted developme
 serena find_symbol <symbol>
 rg <pattern>
 ast-grep --pattern '<pattern>'
+npm list -g headroom-ai --depth=0
 ruff check .
 mypy .
 semgrep scan --config auto
